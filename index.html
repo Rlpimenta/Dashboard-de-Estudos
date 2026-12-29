@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard de Estudos — M23 + Inglês</title>
+<style>
+:root{--bg:#f4f6fa;--panel:#fff;--ink:#172033;--muted:#667085;--line:#e4e8f0;--blue:#2457c5;--blue-soft:#eaf0ff;--green:#16845b;--amber:#a96508;--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:#14213d;color:white;padding:28px max(22px,calc((100% - 1180px)/2)) 24px}
+header .eyebrow{color:#b9c9ee;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:8px 0}
+header p{margin:8px 0 0;color:#d4def3;max-width:760px}
+main{max-width:1180px;margin:22px auto;padding:0 18px 50px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+nav button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:650}
+nav button.active,.btn.primary{background:var(--blue);border-color:var(--blue);color:white}
+.view{display:none}.view.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 3px 12px #17203308}
+.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}
+h2{font-size:21px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}p{margin:7px 0}.muted{color:var(--muted)}.small{font-size:13px}
+.metric{font-size:30px;font-weight:800;letter-spacing:-.04em}.progress{height:9px;background:#edf0f5;border-radius:99px;overflow:hidden;margin:9px 0}.progress span{display:block;height:100%;background:var(--blue);width:0}
+.topic{border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
+.topic summary{cursor:pointer;padding:13px 15px;font-weight:700;display:flex;justify-content:space-between;gap:12px;list-style:none}
+.topic summary::-webkit-details-marker{display:none}.topic summary:after{content:"＋";color:var(--blue)}.topic[open] summary:after{content:"−"}
+.topic-body{padding:0 15px 15px;border-top:1px solid var(--line)}
+.sub{display:grid;grid-template-columns:1fr auto;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line);align-items:start}
+.sub:last-child{border-bottom:0}.sub label{display:flex;gap:9px;align-items:flex-start}.sub input{margin-top:5px;accent-color:var(--green)}
+.example{background:#f6f8fc;border-left:3px solid var(--blue);padding:10px 12px;border-radius:7px;margin:8px 0;font-size:14px}
+.tag{font-size:11px;padding:3px 8px;border-radius:99px;background:var(--blue-soft);color:#244ca7;white-space:nowrap;font-weight:700}
+input[type=text],input[type=date],select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:82px;resize:vertical}.field{margin:10px 0}.field label{display:block;font-weight:650;margin-bottom:5px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--muted)}
+.checkrow{display:flex;gap:8px;align-items:center;margin:8px 0}.checkrow input{accent-color:var(--green)}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.level{padding:13px;border:1px solid var(--line);border-radius:12px}.level strong{display:block;font-size:18px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.notice{padding:12px 14px;border-radius:10px;background:#fff8e9;border:1px solid #f2dfb6;color:#76500d}
+.exercise{border:1px solid var(--line);border-radius:11px;padding:13px;margin:12px 0}.exercise h4{margin:0 0 7px;font-size:15px}.exercise details{margin-top:8px;background:#f7f9fc;padding:9px 11px;border-radius:8px}.exercise summary{cursor:pointer;font-weight:650}.resource-links{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0 14px}.resource-links a{font-size:13px;color:var(--blue);font-weight:650}.exercise ol{padding-left:22px}.exercise li{margin:8px 0}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
+@media(max-width:760px){.span-8,.span-6,.span-4{grid-column:span 12}.levels{grid-template-columns:repeat(2,1fr)}main{padding:0 12px 35px}header{padding:24px 18px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">Plano pessoal de aprendizagem</div>
+ <h1>Dashboard de Estudos</h1>
+ <p>Preparação M23 2027/28 · Matemática + especialidade · Inglês</p>
+</header>
+<main>
+<nav>
+ <button class="active" data-view="inicio">Visão geral</button>
+ <button data-view="matematica">Matemática</button>
+ <button data-view="exercicios">Exercícios</button>
+ <button data-view="ingles">Inglês</button>
+ <button data-view="especialidades">Especialidades</button>
+ <button data-view="candidatura">Candidatura M23</button>
+ <button data-view="semana">Registo semanal</button>
+ <button data-view="notas">Notas e revisão</button>
+</nav>
+
+<section id="inicio" class="view active">
+ <div class="grid">
+  <div class="card span-12">
+   <h2>Metas semanais</h2>
+   <div class="grid">
+    <div class="span-4"><div class="metric">12 h</div><strong>M23 por semana</strong><p class="small muted">Matemática + especialidade + simulados.</p></div>
+    <div class="span-4"><div class="metric">4,5 h</div><strong>Inglês por semana</strong><p class="small muted">45 minutos por dia, durante 6 dias.</p></div>
+    <div class="span-4"><div class="metric">16,5 h</div><strong>Total semanal</strong><p class="small muted">Meta de referência; ajusta se necessário.</p></div>
+   </div>
+  </div>
+  <div class="card span-8">
+   <h2>O teu percurso</h2>
+   <p class="muted">Marca os subtópicos quando os conseguires explicar e resolver sem consultar o exemplo.</p>
+   <div class="grid">
+    <div class="span-6"><h3>Matemática</h3><div class="metric" id="mathCount">0 / 0</div><div class="progress"><span id="mathBar"></span></div><p class="small muted">Subtópicos concluídos</p></div>
+    <div class="span-6"><h3>Inglês</h3><div class="metric" id="engCount">0 / 0</div><div class="progress"><span id="engBar"></span></div><p class="small muted">Competências concluídas</p></div>
+   </div>
+  </div>
+  <div class="card span-4">
+   <h2>Regra de estudo</h2>
+   <p><strong>Compreender → praticar → recordar.</strong></p>
+   <p class="small muted">Não marques como dominado só porque leste a explicação. Tenta resolver um exercício novo sem ajuda.</p>
+   <div class="notice small">O progresso fica guardado apenas neste navegador/dispositivo. GitHub Pages publica o site, mas não sincroniza os teus dados entre telemóvel e computador.</div>
+  </div>
+  <div class="card span-6">
+   <h2>Matemática — sequência</h2>
+   <ol><li>Fundamentos e álgebra</li><li>Equações e inequações</li><li>Funções e gráficos</li><li>Trigonometria</li><li>Exponenciais e logaritmos</li><li>Limites e derivadas</li><li>Geometria analítica e vetores</li><li>Especialidade e simulados</li></ol>
+  </div>
+  <div class="card span-6">
+   <h2>Inglês — progressão</h2>
+   <div class="levels"><div class="level"><strong>A2</strong><span class="small muted">Reparar bases</span></div><div class="level"><strong>B1</strong><span class="small muted">Estabilizar</span></div><div class="level"><strong>B2</strong><span class="small muted">Autonomia</span></div><div class="level"><strong>C1</strong><span class="small muted">Precisão</span></div></div>
+   <p class="small muted">Os níveis são metas de progressão, não uma avaliação automática.</p>
+  </div>
+  <div class="card span-12">
+   <h2>Rotina de inglês por sessão — 45 minutos</h2>
+   <table><tr><th>Tempo</th><th>Atividade</th><th>Como praticar</th></tr>
+   <tr><td>10 min</td><td>Revisão ativa</td><td>Recordar frases e estruturas sem olhar para as respostas.</td></tr>
+   <tr><td>15 min</td><td>Gramática</td><td>Uma estrutura, exemplos próprios e pequenas perguntas.</td></tr>
+   <tr><td>10 min</td><td>Listening + sons</td><td>Ouvir, identificar, repetir e comparar com a transcrição.</td></tr>
+   <tr><td>10 min</td><td>Speaking / writing</td><td>Produzir frases sem traduzir palavra por palavra.</td></tr></table>
+  </div>
+ </div>
+</section>
+
+<section id="especialidades" class="view">
+ <div class="card">
+  <h2>Especialidades técnicas — preparação M23</h2>
+  <p class="muted">Os temas ISEC abaixo correspondem à referência de 2026/27 apresentada neste plano. Não garantem o conteúdo da prova de 2027/28. Confirma sempre o edital e o programa da tua edição.</p>
+  <details class="topic" open><summary>ISEC · Engenharia Eletrotécnica e de Computadores</summary><div class="topic-body">
+   <p><strong>Conceitos básicos de eletricidade</strong></p>
+   <div class="sub"><label><input type="checkbox" data-progress="s-eec-1"><span><strong>Grandezas e unidades</strong><br><span class="small muted">Tensão (V), corrente (A), resistência (Ω), potência (W) e energia (Wh/kWh).</span><div class="example">Exemplo: uma lâmpada de 60 W ligada durante 2 h consome 120 Wh = 0,12 kWh.</div></span></label></div>
+   <div class="sub"><label><input type="checkbox" data-progress="s-eec-2"><span><strong>Lei de Ohm</strong><br><span class="small muted">Relação entre tensão, corrente e resistência.</span><div class="example">V = R × I. Se R = 10 Ω e I = 2 A, então V = 20 V.</div></span></label></div>
+   <div class="sub"><label><input type="checkbox" data-progress="s-eec-3"><span><strong>Potência elétrica</strong><br><span class="small muted">Potência em corrente contínua e interpretação do consumo.</span><div class="example">P = V × I. Com 12 V e 2 A, P = 24 W.</div></span></label></div>
+   <div class="sub"><label><input type="checkbox" data-progress="s-eec-4"><span><strong>Circuitos série e paralelo</strong><br><span class="small muted">Corrente, tensão e resistência equivalente em circuitos simples.</span><div class="example">Duas resistências de 10 Ω em série: Rₑq = 20 Ω. Em paralelo: Rₑq = 5 Ω.</div></span></label></div>
+   <div class="sub"><label><input type="checkbox" data-progress="s-eec-5"><span><strong>Evolução tecnológica</strong><br><span class="small muted">Energia, eficiência, redes elétricas, automação e telecomunicações.</span><div class="example">Explica como sensores e redes de comunicação podem ajudar a monitorizar o consumo energético.</div></span></label></div>
+  </div></details>
+  <details class="topic"><summary>ISEC · Engenharia Informática</summary><div class="topic-body">
+   <div class="sub"><label><input type="checkbox" data-progress="s-ei-1"><span><strong>Tecnologias e aplicações web</strong><br><span class="small muted">Cliente/servidor, browser, HTTP/HTTPS, HTML, CSS e JavaScript.</span><div class="example">HTML estrutura a página; CSS define a apresentação; JavaScript acrescenta comportamento.</div></span></label></div>
+   <div class="sub"><label><input type="checkbox" data-progress="s-ei-2"><span><strong>Arquitetura de computadores</strong><br><span class="small muted">CPU, memória RAM, armazenamento, periféricos e placa-mãe.</span><div class="example">A RAM guarda temporariamente dados e programas em utilização; o SSD guarda dados de forma persistente.</div></span></label></div>
+   <div class="sub"><label><input type="checkbox" data-progress="s-ei-3"><span><strong>Sistemas operativos</strong><br><span class="small muted">Gestão de processos, memória, ficheiros, utilizadores e dispositivos.</span><div class="example">O sistema operativo gere os recursos do computador e permite executar aplicações.</div></span></label></div>
+   <div class="sub"><label><input type="checkbox" data-progress="s-ei-4"><span><strong>Redes e segurança básica</strong><br><span class="small muted">Endereços IP, router, DNS, protocolos e boas práticas de segurança.</span><div class="example">O DNS traduz nomes de domínio, como exemplo.pt, em endereços IP.</div></span></label></div>
+  </div></details>
+  <details class="topic"><summary>ISEC · Informática Industrial</summary><div class="topic-body">
+   <div class="sub"><label><input type="checkbox" data-progress="s-ii-1"><span><strong>Funcionamento de uma unidade industrial</strong><br><span class="small muted">Produção, manutenção, qualidade, logística e segurança.</span><div class="example">Uma unidade industrial transforma matérias-primas em produtos através de processos organizados.</div></span></label></div>
+   <div class="sub"><label><input type="checkbox" data-progress="s-ii-2"><span><strong>Sistemas informáticos nas organizações</strong><br><span class="small muted">ERP, CRM, bases de dados, gestão de informação e comunicação.</span><div class="example">Um ERP integra informação de áreas como compras, stock, produção e faturação.</div></span></label></div>
+   <div class="sub"><label><input type="checkbox" data-progress="s-ii-3"><span><strong>Fluxos de informação e processos</strong><br><span class="small muted">Entradas, processamento, saídas, indicadores e rastreabilidade.</span><div class="example">Entrada: encomenda; processo: planeamento; saída: ordem de produção.</div></span></label></div>
+  </div></details>
+  <details class="topic"><summary>UA · Automação Industrial — preparação provisória</summary><div class="topic-body">
+   <p class="notice small">Este módulo é complementar e provisório, não um programa oficial confirmado para a prova M23 da UA.</p>
+   <div class="sub"><label><input type="checkbox" data-progress="s-ua-1"><span><strong>Física e eletricidade</strong><br><span class="small muted">Grandezas, unidades, tensão, corrente, resistência, potência e circuitos simples.</span><div class="example">Um sensor alimentado a 24 V DC fornece um sinal ao sistema de controlo.</div></span></label></div>
+   <div class="sub"><label><input type="checkbox" data-progress="s-ua-2"><span><strong>Sensores e atuadores</strong><br><span class="small muted">Sensores de proximidade, temperatura e pressão; motores, válvulas e cilindros.</span><div class="example">Um sensor deteta a presença de uma peça; um atuador pode acionar um cilindro.</div></span></label></div>
+   <div class="sub"><label><input type="checkbox" data-progress="s-ua-3"><span><strong>Lógica de controlo</strong><br><span class="small muted">Entradas/saídas, condições, AND, OR, NOT e sequência de operações.</span><div class="example">Se o sensor detetar a peça E a proteção estiver fechada, então autorizar o ciclo.</div></span></label></div>
+   <div class="sub"><label><input type="checkbox" data-progress="s-ua-4"><span><strong>Interpretar esquemas</strong><br><span class="small muted">Identificar alimentação, sinais, entradas, saídas e ligações.</span><div class="example">Distinguir no esquema o sinal de entrada de um sensor e a saída que comanda um motor.</div></span></label></div>
+   <div class="sub"><label><input type="checkbox" data-progress="s-ua-5"><span><strong>Explicar soluções técnicas</strong><br><span class="small muted">Descrever problema, solução, funcionamento e segurança.</span><div class="example">Explicar como impedir o arranque de uma máquina quando uma proteção está aberta.</div></span></label></div>
+  </div></details>
+ </div>
+</section>
+
+<section id="candidatura" class="view">
+ <div class="grid">
+  <div class="card span-8">
+   <h2>Calendário de referência</h2>
+   <p class="muted">Datas indicadas para a UA na consulta anterior. Confirma diretamente no edital oficial antes de tomar decisões ou submeter candidatura.</p>
+   <table><thead><tr><th>Instituição</th><th>Etapa</th><th>Data / estado</th></tr></thead><tbody>
+   <tr><td>UA</td><td>Candidaturas</td><td>14 jan. – 4 fev. 2027 · confirmar</td></tr>
+   <tr><td>UA</td><td>Exames</td><td>22–30 abril 2027 · confirmar</td></tr>
+   <tr><td>UA</td><td>Entrevistas</td><td>7–15 junho 2027 · confirmar</td></tr>
+   <tr><td>ISEC</td><td>Calendário 2027/28</td><td>A confirmar</td></tr>
+   </tbody></table>
+  </div>
+  <div class="card span-4">
+   <h2>ISEC · ponderações de referência</h2>
+   <div class="metric">40 / 40 / 20</div>
+   <p><strong>Provas específicas:</strong> 40%</p><p><strong>Currículo:</strong> 40%</p><p><strong>Entrevista:</strong> 20%</p>
+   <div class="notice small">Referência indicada para 2026/27. Confirmar no regulamento e edital de 2027/28.</div>
+   <p class="small">Foi também indicada nota mínima de 9,5 em cada componente específica; confirmar se se mantém na nova edição.</p>
+  </div>
+  <div class="card span-6">
+   <h2>Checklist de candidatura</h2>
+   <label class="checkrow"><input type="checkbox"> Consultar edital M23 2027/28</label>
+   <label class="checkrow"><input type="checkbox"> Confirmar elegibilidade e condições de acesso</label>
+   <label class="checkrow"><input type="checkbox"> Confirmar provas e programas específicos</label>
+   <label class="checkrow"><input type="checkbox"> Confirmar horário pós-laboral e vagas</label>
+   <label class="checkrow"><input type="checkbox"> Preparar documentos e currículo</label>
+   <label class="checkrow"><input type="checkbox"> Confirmar taxas e prazo de candidatura</label>
+   <label class="checkrow"><input type="checkbox"> Submeter candidatura e guardar comprovativo</label>
+   <label class="checkrow"><input type="checkbox"> Preparar entrevista</label>
+   <p class="small muted">Esta checklist é editável durante a sessão; guarda o teu progresso com uma captura ou nas tuas notas.</p>
+  </div>
+  <div class="card span-6">
+   <h2>Preparação da entrevista</h2>
+   <ul><li>Apresentar percurso académico e profissional.</li><li>Explicar a motivação para voltar a estudar.</li><li>Justificar a escolha do curso e da instituição.</li><li>Demonstrar conhecimento do plano de estudos.</li><li>Explicar como pretende conciliar horários e responsabilidades.</li><li>Definir objetivos profissionais após a licenciatura.</li></ul>
+   <div class="field"><label for="interviewDraft">Rascunho da apresentação pessoal</label><textarea id="interviewDraft" placeholder="Quem sou, o que estudei, experiência, porquê este curso e objetivos..."></textarea></div>
+  </div>
+ </div>
+</section>
+
+<section id="matematica" class="view">
+ <div class="card">
+  <h2>Matemática — conteúdos e exemplos</h2>
+  <p class="muted">Começa pelos fundamentos. Os exemplos são lembretes curtos; depois de os rever, resolve exercícios diferentes.</p>
+  <div id="mathTopics"></div>
+  <div class="notice small">Nota: este é um mapa de estudo de preparação. Confirma sempre os conteúdos e critérios no edital oficial M23 2027/28 de cada instituição.</div>
+ </div>
+</section>
+
+<section id="exercicios" class="view">
+ <div class="card">
+  <h2>Banco de exercícios</h2>
+  <p class="muted">Faz primeiro sem consultar a solução. Regista os erros nas Notas e revisão. Os exercícios são originais para treino e não são questões oficiais de exames M23.</p>
+  <div class="notice small">Método recomendado: tenta sozinho → consulta uma pista → resolve novamente → só depois abre a solução. Se falhares, volta à explicação e tenta outro exercício semelhante.</div>
+  <div id="exerciseTopics"></div>
+ </div>
+</section>
+
+<section id="ingles" class="view">
+ <div class="card">
+  <h2>Inglês — gramática e competências</h2>
+  <p class="muted">Mantém a tua ordem de aprendizagem e dá atenção extra à audição dos sons.</p>
+  <div id="englishTopics"></div>
+  <div class="card" style="margin-top:16px;background:#f8faff">
+   <h3>Laboratório de listening e pronúncia</h3>
+   <p><strong>Rotina curta:</strong> ouve uma frase sem texto; escreve o que entendeste; consulta a transcrição; ouve novamente; repete imitando o ritmo.</p>
+   <ul>
+    <li><strong>Vogais:</strong> /ɪ/ em <em>ship</em> vs /iː/ em <em>sheep</em>.</li>
+    <li><strong>Vogais:</strong> /æ/ em <em>cat</em> vs /ʌ/ em <em>cut</em>.</li>
+    <li><strong>Schwa /ə/:</strong> vogal reduzida em sílabas átonas, como o primeiro som de <em>about</em>.</li>
+    <li><strong>Consoantes finais:</strong> ouvir o final de <em>worked</em>, <em>plays</em> e <em>wants</em>.</li>
+    <li><strong>Connected speech:</strong> perceber como palavras se ligam e sons se reduzem numa frase.</li>
+    <li><strong>Contraste de sotaques:</strong> começar com um sotaque claro e acrescentar gradualmente outros.</li>
+   </ul>
+   <p class="small muted">Não tentes aprender todos os símbolos fonéticos de uma vez. Trabalha um contraste de cada vez e usa áudio com transcrição.</p>
+  </div>
+ </div>
+</section>
+
+<section id="semana" class="view">
+ <div class="card">
+  <h2>Registo semanal</h2>
+  <p class="muted">Preenche no final de cada sessão. O objetivo é perceber o que estudaste e o que ainda precisa de prática.</p>
+  <div class="field"><label for="weekStart">Semana iniciada em</label><input type="date" id="weekStart"></div>
+  <table><thead><tr><th>Dia</th><th>M23 (h)</th><th>Inglês (h)</th><th>Registo</th></tr></thead><tbody id="weekRows"></tbody></table><div class="grid" style="margin-top:12px"><div class="span-6"><strong>Total M23: <span id="m23Total">0</span> / 12 h</strong><div class="progress"><span id="m23Bar"></span></div></div><div class="span-6"><strong>Total inglês: <span id="engTotal">0</span> / 4,5 h</strong><div class="progress"><span id="engWeekBar"></span></div></div></div>
+  <div class="grid" style="margin-top:12px">
+   <div class="span-6 field"><label for="weekWin">O que consegui aprender?</label><textarea id="weekWin" placeholder="Ex.: já simplifico frações sem consultar o exemplo."></textarea></div>
+   <div class="span-6 field"><label for="weekBlock">Onde tive dificuldade?</label><textarea id="weekBlock" placeholder="Ex.: confundo o som /ɪ/ com /iː/."></textarea></div>
+   <div class="span-12 field"><label for="nextWeek">Prioridade da próxima semana</label><textarea id="nextWeek" placeholder="Escolhe até três prioridades concretas."></textarea></div>
+  </div>
+  <div class="actions"><button class="btn primary" id="saveWeek">Guardar registo</button><button class="btn" id="loadWeek">Carregar registo</button></div>
+  <p id="weekStatus" class="small muted" aria-live="polite"></p>
+ </div>
+</section>
+
+<section id="notas" class="view">
+ <div class="card">
+  <h2>Notas, dúvidas e erros recorrentes</h2>
+  <p class="muted">Regista os erros. Um erro corrigido e revisto mais tarde vale mais do que muitos exercícios feitos à pressa.</p>
+  <div class="field"><label for="noteDate">Data</label><input type="date" id="noteDate"></div>
+  <div class="field"><label for="noteSubject">Área</label><select id="noteSubject"><option>Matemática</option><option>Inglês — listening</option><option>Inglês — gramática</option><option>Inglês — speaking / writing</option><option>Especialidade técnica</option></select></div>
+  <div class="field"><label for="noteText">Dúvida ou erro</label><textarea id="noteText" placeholder="O que fiz? Onde me enganei? Qual é a regra correta?"></textarea></div>
+  <button class="btn primary" id="saveNote">Guardar nota</button>
+  <div id="notesList" style="margin-top:18px"></div>
+ </div>
+</section>
+<footer>Dashboard pessoal de estudo · Conteúdos públicos; progresso e notas guardados localmente no navegador deste dispositivo.</footer>
+</main>
+<script>
+const mathData = [
+["1. Fundamentos matemáticos",[
+["Operações básicas","Soma, subtração, multiplicação e divisão; números positivos e negativos.","−3 + 8 = 5; 6 × (−2) = −12."],
+["Frações","Numerador e denominador; equivalência; simplificação; comparação; operações.","1/2 + 1/4 = 2/4 + 1/4 = 3/4."],
+["Números decimais","Leitura, comparação, arredondamento e conversão decimal/fração.","0,25 = 25/100 = 1/4."],
+["Potências","Base, expoente; expoente zero e negativo; regras de multiplicação e divisão.","2³ = 2×2×2 = 8; 2⁴ ÷ 2² = 2² = 4."],
+["Raízes","Raiz quadrada e cúbica; relação entre raízes e potências; simplificação simples.","√49 = 7; ∛8 = 2."],
+["Percentagens","Calcular percentagem de um valor; aumentos, descontos e variação percentual.","20% de 80 = 0,20 × 80 = 16."],
+["Prioridade das operações","Parênteses; potências e raízes; multiplicação/divisão; soma/subtração.","3 + 2 × 5 = 3 + 10 = 13."],
+["Manipulação algébrica","Termos semelhantes; propriedade distributiva; reduzir e desenvolver expressões.","3(x + 2) − x = 3x + 6 − x = 2x + 6."]
+]],
+["2. Equações e inequações",[
+["Equações do 1.º grau","Isolar a incógnita e verificar a solução.","3x + 5 = 14 → 3x = 9 → x = 3."],
+["Equações do 2.º grau","Forma ax²+bx+c=0; fatorização; fórmula resolvente; discriminante.","x² − 5x + 6 = 0 → (x−2)(x−3)=0."],
+["Inequações","Resolver como equações; inverter o sinal ao multiplicar/dividir por negativo.","−2x > 6 → x < −3."],
+["Módulo","Distância à origem; equações e inequações simples com valor absoluto.","|x| = 4 → x = −4 ou x = 4."]
+]],
+["3. Funções",[
+["Conceito e notação","Variável independente/dependente; f(x); imagem de um valor.","Se f(x)=2x+1, então f(3)=7."],
+["Domínio e contradomínio","Valores permitidos para x; conjunto de chegada e imagem.","f(x)=1/(x−2): x ≠ 2."],
+["Gráficos e zeros","Ler pontos, interseções com eixos, zeros e sinal.","f(x)=x−3 tem zero em x=3."],
+["Composição","Aplicar uma função à saída de outra.","f(x)=x+1, g(x)=2x; f(g(3))=7."],
+["Função inversa","Trocar x e y e isolar y, quando existe inversa.","f(x)=2x+4 → f⁻¹(x)=(x−4)/2."],
+["Funções por ramos","Regras diferentes em intervalos diferentes.","f(x)=x se x≥0; f(x)=−x se x<0."]
+]],
+["4. Trigonometria",[
+["Ângulos e radianos","Graus, radianos e conversão.","180° = π rad; 90° = π/2."],
+["Seno, cosseno e tangente","Razões no triângulo retângulo e círculo trigonométrico.","sen(30°)=1/2; cos(60°)=1/2."],
+["Relações fundamentais","Identidade pitagórica e relação da tangente.","sen²x + cos²x = 1."],
+["Equações e gráficos","Valores notáveis, periodicidade e leitura dos gráficos.","sen(x)=0 em x=kπ, k inteiro."]
+]],
+["5. Exponenciais e logaritmos",[
+["Função exponencial","Potências com variável no expoente e crescimento/decrescimento.","2³=8; f(x)=2ˣ."],
+["Propriedades dos logaritmos","Produto, quociente, potência e mudança de base.","log₂(8)=3 porque 2³=8."],
+["Equações exponenciais","Igualar bases quando possível.","2ˣ=8 → x=3."],
+["Equações logarítmicas","Aplicar definição e respeitar o domínio.","log₁₀(x)=2 → x=100."]
+]],
+["6. Limites e continuidade",[
+["Ideia de limite","Valor para o qual a função tende quando x se aproxima de um ponto.","Se f(x)=x+2, lim x→3 f(x)=5."],
+["Limites laterais","Aproximação pela esquerda e pela direita.","Verificar se os dois limites coincidem."],
+["Indeterminações","Reconhecer 0/0 e simplificar antes de concluir.","(x²−1)/(x−1) = x+1, para x≠1."],
+["Continuidade","Valor da função, limite e ausência de saltos ou interrupções.","Uma função polinomial é contínua em ℝ."]
+]],
+["7. Derivadas e aplicações",[
+["Significado da derivada","Taxa de variação instantânea e inclinação da tangente.","Se f(x)=x², então f'(x)=2x."],
+["Regras de derivação","Potência, soma, produto, quociente e cadeia.","(3x²)'=6x."],
+["Monotonia","Sinal da derivada para estudar crescimento e decrescimento.","f'(x)>0 indica crescimento."],
+["Extremos","Pontos críticos, máximos e mínimos locais.","Resolver f'(x)=0 e analisar o sinal."]
+]],
+["8. Geometria analítica e vetores",[
+["Plano cartesiano","Eixos, coordenadas, quadrantes e leitura de pontos.","Ponto A(2,3)."],
+["Distância entre pontos","Aplicar a fórmula da distância.","A(0,0), B(3,4): distância = 5."],
+["Retas e declive","Equação reduzida e inclinação.","y=2x+1 tem declive 2."],
+["Vetores","Coordenadas, módulo, soma e multiplicação por escalar.","(1,2)+(3,−1)=(4,1)."],
+["Produto escalar","Cálculo e interpretação de perpendicularidade.","(1,2)·(2,−1)=2−2=0."]
+]],
+["9. Estatística e probabilidade — complemento",[
+["Estatística descritiva","Média, mediana, moda, amplitude e dispersão.","Média de 2, 4 e 6 = 4."],
+["Probabilidade simples","Espaço amostral, acontecimentos e regra de Laplace.","Dado justo: P(sair 6)=1/6."],
+["Leitura de dados","Tabelas, gráficos e interpretação de informação.","Comparar frequências e tendências."]
+]]
+];
+const englishData = [
+["1. Estrutura da frase",["Sujeito + verbo + complemento; ordem dos advérbios; posição de adjetivos; frases afirmativas."]],
+["2. Verb to be, have e do",["Verbos principais e auxiliares; negativas; perguntas; short answers."]],
+["3. Present simple e present continuous",["Rotinas e factos; ações em curso; situações temporárias."]],
+["4. Past simple e past continuous",["Ações concluídas; contexto; sequência de acontecimentos."]],
+["5. Future forms",["Will; going to; present continuous para planos e previsões."]],
+["6. Present perfect",["Experiência; resultado presente; duração; contraste com past simple."]],
+["7. Perguntas, negativas e auxiliares",["Question forms; indirect questions; question tags; respostas curtas."]],
+["8. Artigos, quantificadores e preposições",["A/an/the; some/any; much/many; in/on/at; combinações frequentes."]],
+["9. Modais e condicionais",["Can/could; must/have to; should; may/might; zero, first, second e third conditional."]],
+["10. Orações relativas e voz passiva",["Defining/non-defining relative clauses; passive voice."]],
+["11. Discurso indireto e formas avançadas",["Reported speech; gerund/infinitive; verb patterns; inversions e emphasis."]],
+["12. Fluência, precisão e vocabulário",["Collocations; phrasal verbs; conectores; paráfrase; registo e pronúncia ligada."]]
+];
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const exerciseData = [
+ {title:"1. Fundamentos matemáticos", links:[["Khan Academy — Matemática","https://pt.khanacademy.org/math"],["Matemática.pt — exercícios e explicações","https://www.matematica.pt/"]], items:[
+ ["Operações e prioridade","Calcula: a) −7 + 12 − 3; b) 4 + 3 × 2²; c) (18 − 6) ÷ 3 + 5.","a) 2; b) 16; c) 9.","Resolve primeiro parênteses, depois potências, multiplicações/divisões e por fim somas/subtrações."],
+ ["Frações","Calcula e simplifica: a) 2/3 + 1/6; b) 5/8 − 1/4; c) (3/5) × (10/9); d) (2/3) ÷ (4/5).","a) 5/6; b) 3/8; c) 2/3; d) 5/6.","Para somar/subtrair usa denominador comum. Na divisão, multiplica pela fração inversa."],
+ ["Decimais, potências e raízes","a) Converte 0,375 em fração simplificada; b) calcula 3² × 3³; c) calcula √144; d) calcula 2⁻³.","a) 3/8; b) 3⁵ = 243; c) 12; d) 1/8.","0,375 = 375/1000. Na mesma base, somam-se expoentes ao multiplicar. Expoente negativo indica inverso."],
+ ["Percentagens e álgebra","a) Calcula 15% de 240; b) um artigo de 80 € tem desconto de 25%, qual o preço final?; c) simplifica 4(x−2)+3x.","a) 36; b) 60 €; c) 7x−8.","Transforma a percentagem em decimal. No desconto, calcula o valor retirado ou usa 75% do preço." ]
+ ]},
+ {title:"2. Equações e inequações",links:[["Khan Academy — Álgebra","https://pt.khanacademy.org/math/algebra"]],items:[
+ ["Equações do 1.º grau","Resolve: a) 5x−7=18; b) 3(x+2)=2x+11.","a) x=5; b) x=5.","Desenvolve parênteses e reúne os termos com x de um lado."],
+ ["Equações do 2.º grau","Resolve x²−7x+12=0 por fatorização. Depois identifica as soluções de 2x²−8=0.","Primeira: (x−3)(x−4)=0, logo x=3 ou 4. Segunda: x²=4, logo x=−2 ou 2.","Procura dois números cujo produto seja 12 e cuja soma seja −7. Na segunda, divide por 2 antes de tirar a raiz."],
+ ["Inequações e módulo","a) Resolve −3x+6≥0; b) resolve |x−2|=5.","a) x≤2; b) x=7 ou x=−3.","Ao dividir uma inequação por número negativo, inverte o sinal. O módulo representa distância." ]
+ ]},
+ {title:"3. Funções",links:[["Khan Academy — Álgebra e funções","https://pt.khanacademy.org/math/algebra"]],items:[
+ ["Notação, domínio e imagem","Se f(x)=3x−2, calcula f(−1) e determina o zero. Para g(x)=1/(x+4), que valor está excluído do domínio?","f(−1)=−5; zero em x=2/3; para g, x≠−4.","Substitui o valor de x. Para o zero, resolve f(x)=0. O denominador não pode ser zero."],
+ ["Composição e inversa","Se f(x)=2x+1 e g(x)=x², calcula f(g(3)). Determina a inversa de h(x)=4x−8.","f(g(3))=f(9)=19. h⁻¹(x)=(x+8)/4.","Na composição, calcula primeiro a função de dentro. Na inversa, troca x por y e isola y."],
+ ["Gráficos e funções por ramos","Para f(x)=|x|, calcula f(−3), f(0), f(2). Descreve o gráfico em palavras.","3, 0 e 2. Gráfico em V com vértice na origem.","O módulo transforma valores negativos em positivos; identifica o vértice e os dois ramos." ]
+ ]},
+ {title:"4. Trigonometria",links:[["Khan Academy — Trigonometria","https://pt.khanacademy.org/math/trigonometry"]],items:[
+ ["Graus, radianos e razões","Converte 90° e 150° em radianos. Num triângulo retângulo, cateto oposto=3 e hipotenusa=5: calcula seno do ângulo.","90°=π/2; 150°=5π/6; seno=3/5=0,6.","Usa 180°=π rad. Seno é cateto oposto dividido pela hipotenusa."],
+ ["Identidades e valores notáveis","Sabendo que sen(x)=3/5 e x é agudo, determina cos(x). Verifica sen²x+cos²x=1.","cos(x)=4/5. 9/25+16/25=1.","Aplica a identidade fundamental e escolhe a raiz positiva porque o ângulo é agudo." ]
+ ]},
+ {title:"5. Exponenciais e logaritmos",links:[["Khan Academy — Exponenciais e logaritmos","https://pt.khanacademy.org/math/algebra2"]],items:[
+ ["Potências e equações exponenciais","Resolve: a) 5ˣ=125; b) 2^(x+1)=16.","a) x=3; b) x=3.","Escreve os dois membros com a mesma base."],
+ ["Logaritmos","Calcula log₂(32) e resolve log₁₀(x)=3. Indica a condição de existência de log₃(x−1).","5; x=1000; condição x>1.","log_b(a)=c significa b^c=a. O argumento do logaritmo tem de ser positivo." ]
+ ]},
+ {title:"6. Limites e continuidade",links:[["Khan Academy — Cálculo","https://pt.khanacademy.org/math/differential-calculus"]],items:[
+ ["Limites e indeterminação 0/0","Calcula lim x→2 (x²−4)/(x−2).","4, pois x²−4=(x−2)(x+2) e a expressão simplifica para x+2, com x≠2.","Fatora o numerador antes de substituir o valor."],
+ ["Limites laterais e continuidade","Para f(x)=1/x, compara o comportamento quando x se aproxima de 0 pela esquerda e pela direita. A função é contínua em x=0?","Pela esquerda tende a −∞ e pela direita a +∞. Não é contínua em 0 e nem está definida nesse ponto.","Analisa separadamente valores negativos e positivos muito próximos de zero." ]
+ ]},
+ {title:"7. Derivadas e aplicações",links:[["Khan Academy — Derivadas","https://pt.khanacademy.org/math/differential-calculus"]],items:[
+ ["Regras de derivação","Deriva: a) f(x)=4x³−2x+7; b) g(x)=x²+3x.","a) f'(x)=12x²−2; b) g'(x)=2x+3.","Deriva termo a termo; a derivada de uma constante é zero."],
+ ["Monotonia e extremos","Para f(x)=x²−4x+1, calcula f'(x), encontra o ponto crítico e indica se é mínimo ou máximo.","f'(x)=2x−4; ponto crítico x=2; mínimo, pois a parábola abre para cima. f(2)=−3.","Iguala a derivada a zero. Usa o sinal da segunda derivada ou a forma da parábola." ]
+ ]},
+ {title:"8. Geometria analítica e vetores",links:[["Khan Academy — Geometria analítica","https://pt.khanacademy.org/math/geometry"]],items:[
+ ["Distância e declive","Calcula a distância entre A(1,2) e B(4,6). Determina o declive da reta que passa pelos pontos.","Distância=5; declive=(6−2)/(4−1)=4/3.","Usa raiz de (diferença x)²+(diferença y)² e m=Δy/Δx."],
+ ["Vetores e produto escalar","Dados u=(2,1) e v=(−1,3), calcula u+v e u·v. São perpendiculares?","u+v=(1,4); produto escalar=−2+3=1; não são perpendiculares.","O produto escalar é zero quando os vetores são perpendiculares." ]
+ ]},
+ {title:"9. Estatística e probabilidade — complemento",links:[["Khan Academy — Estatística e probabilidade","https://pt.khanacademy.org/math/statistics-probability"]],items:[
+ ["Média, mediana e moda","Para os valores 2, 3, 3, 7, 10 calcula média, mediana e moda.","Média=5; mediana=3; moda=3.","Ordena os valores. A mediana é o valor central; a moda é o mais frequente."],
+ ["Probabilidade simples","Lança um dado equilibrado. Qual a probabilidade de sair número par? E número maior que 4?","3/6=1/2; 2/6=1/3.","Regra de Laplace: casos favoráveis a dividir pelos casos possíveis, quando equiprováveis." ]
+ ]},
+ {title:"10. Especialidades técnicas — treino inicial",links:[["All About Circuits — Textbook","https://www.allaboutcircuits.com/textbook/"],["Arduino — documentação oficial","https://docs.arduino.cc/"]],items:[
+ ["Eletricidade — Lei de Ohm e potência","Uma resistência de 6 Ω é percorrida por 2 A. Calcula a tensão e a potência dissipada.","V=R×I=12 V; P=V×I=24 W.","Aplica V=RI e P=VI. Confirma as unidades."],
+ ["Série e paralelo","Duas resistências de 4 Ω e 6 Ω estão em série. Calcula a resistência equivalente. Se estiverem em paralelo, calcula-a também.","Série: 10 Ω. Paralelo: (4×6)/(4+6)=2,4 Ω.","Em série somam-se. Em paralelo, para duas resistências, usa R1R2/(R1+R2)."],
+ ["Informática e sistemas","Explica a diferença entre hardware e software e dá dois exemplos de cada. O que faz um sistema operativo?","Hardware: processador e memória RAM. Software: navegador e sistema operativo. O SO gere recursos e permite executar aplicações.","Organiza a resposta por definição, exemplos e função."],
+ ["Automação — entradas e saídas","Numa porta automática, identifica duas entradas possíveis e duas saídas. Explica uma condição de segurança.","Entradas: sensor de presença e fim de curso. Saídas: motor e luz/sinalizador. Segurança: parar ou inverter se detetar obstáculo.","Pensa no sistema como entrada → controlador → saída; inclui a condição de segurança." ]
+ ]},
+ {title:"11. Inglês — gramática, vocabulário e listening",links:[["British Council — LearnEnglish","https://learnenglish.britishcouncil.org/"],["BBC Learning English — Pronunciation","https://www.bbc.co.uk/learningenglish/english/features/pronunciation"],["Cambridge Dictionary — áudio e IPA","https://dictionary.cambridge.org/"]],items:[
+ ["Present simple vs present continuous","Completa: a) She usually ___ (work) at 9. b) Today she ___ (work) from home. c) ___ you like coffee?","a) works; b) is working; c) Do.","Rotina: present simple. Ação temporária/agora: present continuous. Pergunta com verbo principal: do/does."],
+ ["Past simple vs present perfect","Escolhe: a) I ___ (visit) London in 2022. b) I ___ never ___ (try) sushi.","a) visited; b) have never tried.","Usa past simple com tempo passado terminado. Present perfect para experiência sem indicar quando."],
+ ["Modais e condicionais","Completa: a) You ___ wear a seatbelt. (obrigação) b) If it rains, we ___ stay home. (first conditional)","a) must / have to; b) will.","Obrigação: must/have to. First conditional: if + present simple, will + infinitive."],
+ ["Listening — pares de vogais","Ouve palavras em Cambridge Dictionary: ship/sheep; live/leave; full/fool. Sem olhar a escrita, identifica qual palavra ouves e regista o som que te confundiu.","Não há uma resposta escrita única: o objetivo é distinguir /ɪ/ de /iː/ e /ʊ/ de /uː/. Regista as tuas escolhas e repete com áudio.","Ouve primeiro sem texto, depois com transcrição/IPA, e por fim repete. Faz 5 pares por sessão; não tentes decorar todos os símbolos."],
+ ["Speaking — produção curta","Grava 60–90 segundos a descrever a tua rotina e o que estás a fazer esta semana. Usa pelo menos três frases no present simple e três no present continuous.","Avalia: tempos verbais, clareza, pronúncia dos finais e fluidez. Ouve a gravação e anota três melhorias.","Não leias um texto. Prepara apenas 5 palavras-chave e fala de forma natural."]
+ ]}
+];
+function renderExercises(){const root=document.getElementById('exerciseTopics');root.innerHTML=exerciseData.map((group,gi)=>`<details class="topic"><summary>${group.title} <span class="tag">${group.items.length} exercícios</span></summary><div class="topic-body"><div class="resource-links"><strong class="small">Onde estudar:</strong>${group.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener noreferrer">${l[0]} ↗</a>`).join('')}</div>${group.items.map((it,i)=>`<article class="exercise"><h4>${i+1}. ${it[0]}</h4><p>${it[1]}</p><details><summary>Ver pista</summary><p>${it[3]}</p></details><details><summary>Ver solução / critérios de correção</summary><p>${it[2]}</p></details></article>`).join('')}</div></details>`).join('')}
+function renderMath(){let root=document.getElementById("mathTopics");root.innerHTML=mathData.map((t,i)=>`<details class="topic"><summary>${t[0]} <span class="tag">${t[1].length} subtópicos</span></summary><div class="topic-body">${t[1].map((s,j)=>{let id=`m-${i}-${j}`;return `<div class="sub"><label><input type="checkbox" data-progress="${id}"><span><strong>${s[0]}</strong><br><span class="small muted">${s[1]}</span><div class="example">${s[2]}</div></span></label><span class="tag">Praticar</span></div>`}).join("")}</div></details>`).join("")}
+function renderEnglish(){let root=document.getElementById("englishTopics");root.innerHTML=englishData.map((t,i)=>`<details class="topic"><summary>${t[0]}</summary><div class="topic-body">${t[1].map((s,j)=>`<div class="sub"><label><input type="checkbox" data-progress="e-${i}-${j}"><span>${s}</span></label></div>`).join("")}</div></details>`).join("")}
+function updateProgress(){["m","e"].forEach((prefix,k)=>{let els=[...document.querySelectorAll(`[data-progress^="${prefix}-"]`)];let done=els.filter(x=>x.checked).length;let id=prefix==="m"?"math":"eng";document.getElementById(id+"Count").textContent=`${done} / ${els.length}`;document.getElementById(id+"Bar").style.width=(els.length?done/els.length*100:0)+"%"});saveChecks()}
+function saveChecks(){let data={};document.querySelectorAll("[data-progress]").forEach(x=>data[x.dataset.progress]=x.checked);localStorage.setItem("studyProgress",JSON.stringify(data))}
+function loadChecks(){let data=JSON.parse(localStorage.getItem("studyProgress")||"{}");document.querySelectorAll("[data-progress]").forEach(x=>x.checked=!!data[x.dataset.progress]);updateProgress(false)}
+renderMath();renderEnglish();renderExercises();loadChecks();
+document.addEventListener("change",e=>{if(e.target.matches("[data-progress]"))updateProgress()});
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button,.view").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.view).classList.add("active")}));
+const days=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
+document.getElementById("weekRows").innerHTML=days.map((d,i)=>`<tr><td><strong>${d}</strong></td><td><input aria-label="Horas M23 ${d}" type="number" min="0" max="12" step="0.25" id="w-${i}-math" value="0"></td><td><input aria-label="Horas inglês ${d}" type="number" min="0" max="4.5" step="0.25" id="w-${i}-eng" value="0"></td><td><label class="checkrow"><input type="checkbox" id="w-${i}-extra"> <span class="small">Revisei</span></label></td></tr>`).join("");
+function updateWeekTotals(){let m=0,e=0;days.forEach((d,i)=>{m+=Number(document.getElementById(`w-${i}-math`).value)||0;e+=Number(document.getElementById(`w-${i}-eng`).value)||0});m23Total.textContent=m.toFixed(2).replace(/\.00$/,"");engTotal.textContent=e.toFixed(2).replace(/\.00$/,"");m23Bar.style.width=Math.min(100,m/12*100)+"%";engWeekBar.style.width=Math.min(100,e/4.5*100)+"%"}
+document.querySelectorAll("#weekRows input").forEach(x=>x.addEventListener("input",updateWeekTotals));updateWeekTotals();
+function weekKey(){return "week-"+(document.getElementById("weekStart").value||"sem-data")}
+function saveWeek(){let checks={},hours={};document.querySelectorAll("#weekRows input").forEach(x=>{if(x.type==="checkbox")checks[x.id]=x.checked;else hours[x.id]=x.value});let d={checks,hours,win:weekWin.value,block:weekBlock.value,next:nextWeek.value};localStorage.setItem(weekKey(),JSON.stringify(d));weekStatus.textContent="Registo guardado neste navegador."}
+function loadWeek(){let d=JSON.parse(localStorage.getItem(weekKey())||"null");if(!d){weekStatus.textContent="Ainda não existe registo guardado para esta semana.";return}document.querySelectorAll("#weekRows input").forEach(x=>{if(x.type==="checkbox")x.checked=!!d.checks[x.id];else x.value=(d.hours&&d.hours[x.id])||0});updateWeekTotals();weekWin.value=d.win||"";weekBlock.value=d.block||"";nextWeek.value=d.next||"";weekStatus.textContent="Registo carregado."}
+document.getElementById("saveWeek").onclick=saveWeek;document.getElementById("loadWeek").onclick=loadWeek;
+document.getElementById("noteDate").value=new Date().toISOString().slice(0,10);
+function renderNotes(){let a=JSON.parse(localStorage.getItem("studyNotes")||"[]");notesList.innerHTML=a.length?a.slice().reverse().map(n=>`<div class="topic"><div class="topic-body" style="padding-top:12px"><strong>${esc(n.subject)}</strong> <span class="small muted">${esc(n.date)}</span><p>${esc(n.text).replace(/\n/g,"<br>")}</p></div></div>`).join(""):'<p class="muted small">Ainda não guardaste notas.</p>'}
+document.getElementById("saveNote").onclick=()=>{let t=noteText.value.trim();if(!t)return;let a=JSON.parse(localStorage.getItem("studyNotes")||"[]");a.push({date:noteDate.value,subject:noteSubject.value,text:t});localStorage.setItem("studyNotes",JSON.stringify(a));noteText.value="";renderNotes()};renderNotes();
+const interviewDraft=document.getElementById("interviewDraft");
+if(interviewDraft){interviewDraft.value=localStorage.getItem("interviewDraft")||"";interviewDraft.addEventListener("input",()=>localStorage.setItem("interviewDraft",interviewDraft.value));}
+</script>
+</body></html>
